@@ -19,8 +19,12 @@ cd my-first-project
 
 - [x] 创建仓库
 - [x] 首次提交
-- [ ] 第一次修改并推送
+- [x] 第一次修改并推送
 - [ ] 第一个 Issue
+
+## 目录
+
+- [notes/git-cheatsheet.md](notes/git-cheatsheet.md)：常用 Git 命令速查
 
 ## 许可
 
