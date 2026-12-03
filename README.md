@@ -25,14 +25,19 @@ cd my-first-project
 ## 目录
 
 - [notes/git-cheatsheet.md](notes/git-cheatsheet.md)：常用 Git 命令速查
+- [notes/windows-git-pitfalls.md](notes/windows-git-pitfalls.md)：8 条实测踩坑，每条附原始输出
+- [notes/error-index.md](notes/error-index.md)：报错原文 → 去哪一节
+- [notes/repro/check-env.ps1](notes/repro/check-env.ps1)：一条命令复现其中 6 条
+- [notes/repro/README.md](notes/repro/README.md)：脚本会改什么、不改什么、输出怎么读
+- [docs/project-plan.md](docs/project-plan.md)：项目方案与写作规范
 
 ## 补充：实测笔记
 
-速查表里的通用用法之外，另记了一份在本机实测过的边角结论，每条都附原始输出：
+速查表里的通用用法之外，另记了一份在本机实测过的边角结论，每条都附原始输出。遇到问题先从索引表查起：
 
-- [notes/windows-git-pitfalls.md](notes/windows-git-pitfalls.md)：8 条实测结论（autocrlf 到底改了什么、中文文件名为什么变八进制、只改大小写为什么 git 看不见等）
-- [notes/repro/check-env.ps1](notes/repro/check-env.ps1)：一条命令在临时仓库里复现其中 6 条
+- [notes/error-index.md](notes/error-index.md)：把报错原文直接对到具体小节
+- [notes/repro/README.md](notes/repro/README.md)：复现脚本的使用说明
 
 ## 许可
 
-尚未选择开源协议。
+本项目采用 MIT 协议，见 [LICENSE](LICENSE)。

@@ -1,0 +1,35 @@
+# 报错原文 → 去哪一节
+
+> 手里只有一串报错、一句乱码、或者画面卡住不动时，从这张表开始找。
+> 表里给的是**你能复制粘贴到搜索框里的原文片段**，不是概括。
+> 验证环境：Windows 10 19045 / Git 2.55.0.windows.5 / PowerShell 5.1 / 2026-12-03
+
+## 用之前先做一件事
+
+```powershell
+git status
+git ls-files --eol      # 看每个文件在 index / 工作区 / 属性里各是什么样
+```
+
+这两条的输出能覆盖下面一半的症状；贴不出来再往下翻。
+
+## 索引表
+
+| 你看到的原文 | 在哪 | 一句话处置 |
+| --- | --- | --- |
+| `warning: in the working copy of 'x.txt', LF will be replaced by CRLF the next time Git touches it` | pitfalls 第 1 节 | 当前文件还没变，下次 checkout 才变；要立刻定现在文件长什么样，用 `git add --renormalize .` |
+| `?? "\344\270\255\346\226\207..."`（文件名变成一串反斜杠八进制） | pitfalls 第 2 节 | 文件其实是中文名，`core.quotepath=false` 关掉转义 |
+| `fatal: not under version control, source=README.md, destination=Readme.md` | pitfalls 第 3 节 | `git mv` 的 source 要写 **index 里的名字**（`git ls-files` 查），不能写磁盘上的现名 |
+| `Format-Hex` 里中文全变 `3F 3F 3F` | pitfalls 第 4 节 | 是测量工具把字符串当 ANSI 编码了，不是文件坏了；改成把输出重定向到文件再 `Format-Hex` |
+| `remote: Support for password authentication was removed` / `403` / `Authentication failed` | pitfalls 第 5 节 | 凭据过期或换过 token；先 `cmdkey /list` 看条目，再 `cmdkey /delete:git:https://github.com` |
+| clone 或 push **一直卡着不动、最后超时**，没有明确报错 | pitfalls 第 6 节 | 多半只配了 `http.proxy` 没配 `https.proxy`；用 `git config --show-origin --get-regexp proxy` 定位 |
+| `未能找到路径 ... 的一部分`（PowerShell 报的） | pitfalls 第 7 节 | 撞上 260 字符上限；先缩短目录层级，别指望 `core.longpaths` 单独救 |
+| 跑 `.ps1` 报 `Unexpected token`、`Missing closing '}'`，中文全成乱码 | pitfalls 第 8 节 | 脚本没存成 UTF-8 with BOM，PowerShell 5.1 按 936 解析了 |
+| `榛樿宸ヤ綔鍖` 这类「能猜出一半」的乱码 | 附录 | UTF-8 字节被当 GBK 读了；原意可从字形反推，但不要靠猜，按附录表格反解 |
+| `锟斤拷`、一长串 `????` | 附录 | 已经经过一次错误转换，原始字节丢了；这类基本救不回来，只能从源头重取 |
+
+## 没搜到怎么办
+
+1. 把报错原文（英文部分）直接丢进 GitHub Issues 搜索：`repo:madmin1007-tech/my-first-project "报错原文"`
+2. 还没有就开一个 Issue，标题写「报错原文 + 一句话场景」，正文贴 `git status`、`git ls-files --eol`、`git config --show-origin --list` 三段输出
+3. 确认是新坑后，按 `docs/project-plan.md` 里的五段式补一篇

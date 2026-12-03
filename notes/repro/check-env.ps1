@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-    复现 notes/git-cheatsheet.md 里的部分结论。
+    复现 notes/windows-git-pitfalls.md 里的 6 条结论。
 
     只在 %TEMP% 下新建一个临时仓库，不碰调用它的仓库本身，
     不需要管理员权限，不会改动任何全局 git 配置。
