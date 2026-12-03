@@ -163,9 +163,11 @@ cmdkey /delete:git:https://github.com
 
 ```text
 $ git config --show-origin --get-regexp proxy
-file:C:/Users/xxx/.gitconfig  http.proxy   http://127.0.0.1:7897
-file:C:/Users/xxx/.gitconfig  https.proxy  http://127.0.0.1:7897
+file:C:/Users/xxx/.gitconfig  http.proxy   http://127.0.0.1:7890
+file:C:/Users/xxx/.gitconfig  https.proxy  http://127.0.0.1:7890
 ```
+
+端口号是示例，换成你自己代理软件监听的端口；路径里的 `xxx` 是用户名占位。
 
 容易犯的错是只配 `http.proxy`。https 地址走的是 `https.proxy`，缺一个不会报"没有代理"，只会让 clone 一直等到超时——最难查的那类失败。
 
