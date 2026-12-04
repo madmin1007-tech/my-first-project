@@ -50,6 +50,8 @@ i/lf    w/crlf  attr/          README.md
 
 之后 `attr/` 列会变成 `text=auto eol=lf`，但**已有文件的工作区内容不会自动重写**：index 侧要 `git add --renormalize .` 再提交，工作区侧得重新 checkout 或重新克隆。实测 `git checkout -- .` 对"内容已一致"的文件不会重写。
 
+行尾的完整实验（六种配置矩阵、`eol` 会打开 `text`、`safecrlf`、`--renormalize` 只改 index）见 `notes/eol-deep-dive.md`，官方原文对照见 `notes/eol-reference.md`。
+
 ---
 
 ## 2. 中文文件名在 `status` 里变成 `\344\270\255...`
