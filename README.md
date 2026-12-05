@@ -28,6 +28,8 @@ cd my-first-project
 - [notes/windows-git-pitfalls.md](notes/windows-git-pitfalls.md)：8 条实测踩坑，每条附原始输出
 - [notes/eol-deep-dive.md](notes/eol-deep-dive.md)：行尾转换实测（`core.autocrlf` 与 `.gitattributes` 的六种组合）
 - [notes/eol-reference.md](notes/eol-reference.md)：行尾转换的官方原文、常见误传与本机事实
+- [notes/filename-encoding.md](notes/filename-encoding.md)：文件名与编码实测（quotepath、中文提交信息、大小写、长路径）
+- [notes/encoding-reference.md](notes/encoding-reference.md)：文件名与编码的官方原文对照
 - [notes/sources.md](notes/sources.md)：外部来源台账，注明访问日期
 - [notes/error-index.md](notes/error-index.md)：报错原文 → 去哪一节
 - [notes/repro/check-env.ps1](notes/repro/check-env.ps1)：一条命令复现其中 6 条

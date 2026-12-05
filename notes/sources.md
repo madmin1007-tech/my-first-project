@@ -8,7 +8,7 @@
 | 来源 | 链接 | 访问日期 | 用在哪 | 类型 |
 | --- | --- | --- | --- | --- |
 | gitattributes(5) | https://git-scm.com/docs/gitattributes | 2026-12-05 | `notes/eol-deep-dive.md` 1–3 节、`notes/eol-reference.md` 官方怎么说 1–3 条 | 官方手册 |
-| git-config(1) | https://git-scm.com/docs/git-config | 2026-12-05 | `core.autocrlf` / `core.eol` / `core.safecrlf` 的原文与限定条件 | 官方手册 |
+| git-config(1) | https://git-scm.com/docs/git-config | 2026-12-05、2026-12-06 | `core.autocrlf` / `core.eol` / `core.safecrlf`；`core.quotePath` / `core.ignoreCase` / `core.longpaths` / `i18n.commitEncoding` 的原文与限定条件 | 官方手册 |
 | git-add(1) | https://git-scm.com/docs/git-add | 2026-12-05 | `--renormalize` 的官方定义（"forcibly add them again to the index"） | 官方手册 |
 | GitHub Docs: Configuring Git to handle line endings | https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings | 2026-12-05 | 平台侧的通用做法参照；本文未直接引用其原句 | 官方文档 |
 

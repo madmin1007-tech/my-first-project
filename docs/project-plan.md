@@ -21,6 +21,7 @@
 | 2026-12-03 | 新增 `notes/windows-git-pitfalls.md`（8 条实测踩坑）与 `notes/repro/check-env.ps1`（一键复现脚本） |
 | 2026-12-03 | 补 `.gitattributes`、MIT 协议、报错索引、脚本说明；确定 v2 路线（实测篇 + 资料篇） |
 | 2026-12-05 | 第 1 天：`notes/eol-deep-dive.md`（行尾实测）+ `notes/eol-reference.md`（官方原文对照）+ `notes/sources.md`（来源台账） |
+| 2026-12-06 | 第 2 天：`notes/filename-encoding.md`（文件名与编码实测）+ `notes/encoding-reference.md`（官方原文对照） |
 
 原有 `notes/git-cheatsheet.md` 保留不动——那是建库时的第一份材料，留着才真实。
 
@@ -29,7 +30,7 @@
 | 类 | 主题 | 现状 | 计划产出 |
 | --- | --- | --- | --- |
 | ① 行尾与换行 | autocrlf、`.gitattributes`、`safecrlf`、编辑器联动 | 有 1 条；2026-12-05 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
-| ② 文件名与字符 | 乱码、大小写、非 ASCII 路径、长路径 | 有 3 条 | 实测篇 + 资料篇 |
+| ② 文件名与字符 | 乱码、大小写、非 ASCII 路径、长路径 | 有 3 条；2026-12-06 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ③ 凭据与网络 | 凭据管理器、token、代理、协议选择 | 有 2 条 | 实测篇 + 资料篇 |
 | ④ 提交与历史 | 中文 message、amend/rebase 边界、hook | 待写 | 实测篇 + 资料篇 |
 | ⑤ 工具链与脚本 | PowerShell 版本差异、BOM、测量工具 | 有 2 条 + 1 脚本 | 持续增量 |
