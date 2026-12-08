@@ -2,7 +2,7 @@
 
 > 手里只有一串报错、一句乱码、或者画面卡住不动时，从这张表开始找。
 > 表里给的是**你能复制粘贴到搜索框里的原文片段**，不是概括。
-> 验证环境：Windows 10 19045 / Git 2.55.0.windows.5 / PowerShell 5.1 / 2026-12-03，12-05 增补行尾两条，12-06 增补文件名与长路径三条，12-08 增补凭据与网络五条
+> 验证环境：Windows 10 19045 / Git 2.55.0.windows.5 / PowerShell 5.1 / 2026-12-03，12-05 增补行尾两条，12-06 增补文件名与长路径三条，12-08 增补凭据与网络五条，12-09 增补提交与历史四条
 
 ## 用之前先做一件事
 
@@ -32,6 +32,10 @@ git ls-files --eol      # 看每个文件在 index / 工作区 / 属性里各是
 | 开 `GIT_CURL_VERBOSE` 后日志里出现 `Authorization: Basic <base64>` | credentials-and-network 第 3 节 | 这串 base64 解出来就是 `用户名:token`；已贴出去就按第 7 节顺序先撤销 token |
 | `git@github.com: Permission denied (publickey).` | credentials-and-network 第 6 节 | 本机没有 SSH 私钥；要么生成密钥并登记公钥，要么继续用 HTTPS |
 | `已添加项。字典中的关键字:“NO_PROXY”所添加的关键字:“no_proxy”` | credentials-and-network 第 4 节 | PowerShell 5.1 的 `env:` 驱动撞上大小写重名环境变量；改用 `cmd /c "set \| findstr /i proxy"` 读取 |
+| `! [rejected] main -> main (non-fast-forward)` / `(fetch first)` | commit-history 第 4 节 | 远端有你没有的提交，或你改写了已推送的提交；先 `git fetch` 看清状况，别直接 `--force` |
+| `! [rejected] main -> main (stale info)` | commit-history 第 4 节 | `--force-with-lease` 发现你手里的远端信息过旧（别人推过、你没 fetch）；先 `git fetch` 再决定 |
+| 提交对象里 `encoding gbk` 但内容看着不对 | commit-history 第 2 节 | `i18n.commitEncoding` 只写声明不转码；错配时 `git log` 不报错，用 `git cat-file -p` 核对字节 |
+| `commit-msg: …`（自己写的 hook 拒绝提交） | commit-history 第 7 节 | hook 拦下了不合格的提交说明；改说明，或 `--no-verify` 临时跳过（它不是门禁） |
 | `未能找到路径 ... 的一部分`（PowerShell 报的） | pitfalls 第 7 节 | 撞上 260 字符上限；先缩短目录层级，别指望 `core.longpaths` 单独救 |
 | 跑 `.ps1` 报 `Unexpected token`、`Missing closing '}'`，中文全成乱码 | pitfalls 第 8 节 | 脚本没存成 UTF-8 with BOM，PowerShell 5.1 按 936 解析了 |
 | `榛樿宸ヤ綔鍖` 这类「能猜出一半」的乱码 | 附录 | UTF-8 字节被当 GBK 读了；原意可从字形反推，但不要靠猜，按附录表格反解 |

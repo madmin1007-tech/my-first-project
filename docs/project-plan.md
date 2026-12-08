@@ -1,7 +1,7 @@
 # 项目方案
 
 > 这个仓库打算长成什么样，以及每一篇笔记按什么标准写。
-> 最后更新：2026-12-08（v2 口径：实测 + 官方资料两条腿）
+> 最后更新：2026-12-09（v2 口径：实测 + 官方资料两条腿）
 
 ## 定位
 
@@ -23,6 +23,7 @@
 | 2026-12-05 | 第 1 天：`notes/eol-deep-dive.md`（行尾实测）+ `notes/eol-reference.md`（官方原文对照）+ `notes/sources.md`（来源台账） |
 | 2026-12-06 | 第 2 天：`notes/filename-encoding.md`（文件名与编码实测）+ `notes/encoding-reference.md`（官方原文对照） |
 | 2026-12-08 | 第 3 天：`notes/credentials-and-network.md`（凭据与网络实测）+ `notes/network-reference.md`（官方原文对照） |
+| 2026-12-09 | 第 4 天：`notes/commit-history.md`（提交与历史实测）+ `notes/commit-reference.md`（官方原文对照） |
 
 原有 `notes/git-cheatsheet.md` 保留不动——那是建库时的第一份材料，留着才真实。
 
@@ -33,7 +34,7 @@
 | ① 行尾与换行 | autocrlf、`.gitattributes`、`safecrlf`、编辑器联动 | 有 1 条；2026-12-05 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ② 文件名与字符 | 乱码、大小写、非 ASCII 路径、长路径 | 有 3 条；2026-12-06 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ③ 凭据与网络 | 凭据管理器、token、代理、协议选择 | 有 2 条；2026-12-08 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
-| ④ 提交与历史 | 中文 message、amend/rebase 边界、hook | 待写 | 实测篇 + 资料篇 |
+| ④ 提交与历史 | 中文 message、amend/rebase 边界、hook | 有 4 条；2026-12-09 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ⑤ 工具链与脚本 | PowerShell 版本差异、BOM、测量工具 | 有 2 条 + 1 脚本 | 持续增量 |
 | ⑥ 索引与复现 | 目录索引、`repro/*.ps1` | 有索引表 | 收口时补齐 |
 

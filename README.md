@@ -32,6 +32,8 @@ cd my-first-project
 - [notes/encoding-reference.md](notes/encoding-reference.md)：文件名与编码的官方原文对照
 - [notes/credentials-and-network.md](notes/credentials-and-network.md)：凭据存哪、trace 怎么抓、代理跟着谁走
 - [notes/network-reference.md](notes/network-reference.md)：凭据与网络的官方原文对照
+- [notes/commit-history.md](notes/commit-history.md)：提交与历史实测（message 编码、amend 的代价、reflog 与强推护栏）
+- [notes/commit-reference.md](notes/commit-reference.md)：提交与历史的官方原文对照
 - [notes/sources.md](notes/sources.md)：外部来源台账，注明访问日期
 - [notes/error-index.md](notes/error-index.md)：报错原文 → 去哪一节
 - [notes/repro/check-env.ps1](notes/repro/check-env.ps1)：一条命令复现其中 6 条

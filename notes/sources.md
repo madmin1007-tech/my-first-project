@@ -12,6 +12,11 @@
 | gitcredentials(7) | https://git-scm.com/docs/gitcredentials | 2026-12-08 | helper 的 `get`/`store`/`erase` 协议、`GIT_ASKPASS`/`core.askPass` 兜底顺序 | 官方手册 |
 | git(1) 环境变量 | https://git-scm.com/docs/git | 2026-12-08 | `GIT_TRACE`、`GIT_TRACE_CURL`、`GIT_TERMINAL_PROMPT` 的原文 | 官方手册 |
 | git-add(1) | https://git-scm.com/docs/git-add | 2026-12-05 | `--renormalize` 的官方定义（"forcibly add them again to the index"） | 官方手册 |
+| git-commit(1) | https://git-scm.com/docs/git-commit | 2026-12-09 | `--amend` 的完整定义（"Replace the tip … by creating a new commit"） | 官方手册 |
+| git-push(1) | https://git-scm.com/docs/git-push | 2026-12-09 | `--force-with-lease` 全文、`--force-if-includes` 的存在 | 官方手册 |
+| git-log(1) / diff-options | https://git-scm.com/docs/git-log | 2026-12-09 | `-S<string>`、`-G<regex>`、`--word-diff` 的定义（`-G` 正文在 diff-options 章节） | 官方手册 |
+| git-reflog(1) | https://git-scm.com/docs/git-reflog | 2026-12-09 | reflog 的定位、`--expire` 90 天 / `--expire-unreachable` 30 天默认值 | 官方手册 |
+| githooks(5) | https://git-scm.com/docs/githooks | 2026-12-09 | `commit-msg` hook 的调用时机、参数与 `--no-verify` 可绕过 | 官方手册 |
 | GitHub Docs: Configuring Git to handle line endings | https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings | 2026-12-05 | 平台侧的通用做法参照；本文未直接引用其原句 | 官方文档 |
 
 ## 本机文档副本
@@ -24,9 +29,15 @@ C:\Program Files\Git\mingw64\share\doc\git-doc\git-config.html
 C:\Program Files\Git\mingw64\share\doc\git-doc\git-add.html
 C:\Program Files\Git\mingw64\share\doc\git-doc\git.html
 C:\Program Files\Git\mingw64\share\doc\git-doc\gitcredentials.adoc
+C:\Program Files\Git\mingw64\share\doc\git-doc\git-commit.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\git-push.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\git-log.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\git-reflog.adoc
+C:\Program Files\Git\mingw64\share\doc\git-doc\githooks.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\diff-options.adoc
 ```
 
-`notes/eol-reference.md`、`notes/encoding-reference.md`、`notes/network-reference.md` 里引的英文原句都是从这份副本抄的，和上面 git-scm.com 的同版本在线文档一致。好处是引文可以离线复核。
+`notes/eol-reference.md`、`notes/encoding-reference.md`、`notes/network-reference.md`、`notes/commit-reference.md` 里引的英文原句都是从这份副本抄的，和上面 git-scm.com 的同版本在线文档一致。好处是引文可以离线复核。
 
 ## 已失效或改版
 
