@@ -2,7 +2,7 @@
 
 > 手里只有一串报错、一句乱码、或者画面卡住不动时，从这张表开始找。
 > 表里给的是**你能复制粘贴到搜索框里的原文片段**，不是概括。
-> 验证环境：Windows 10 19045 / Git 2.55.0.windows.5 / PowerShell 5.1 / 2026-12-03，12-05 增补行尾两条，12-06 增补文件名与长路径三条
+> 验证环境：Windows 10 19045 / Git 2.55.0.windows.5 / PowerShell 5.1 / 2026-12-03，12-05 增补行尾两条，12-06 增补文件名与长路径三条，12-08 增补凭据与网络五条
 
 ## 用之前先做一件事
 
@@ -27,6 +27,11 @@ git ls-files --eol      # 看每个文件在 index / 工作区 / 属性里各是
 | `Format-Hex` 里中文全变 `3F 3F 3F` | pitfalls 第 4 节 | 是测量工具把字符串当 ANSI 编码了，不是文件坏了；改成把输出重定向到文件再 `Format-Hex` |
 | `remote: Support for password authentication was removed` / `403` / `Authentication failed` | pitfalls 第 5 节 | 凭据过期或换过 token；先 `cmdkey /list` 看条目，再 `cmdkey /delete:git:https://github.com` |
 | clone 或 push **一直卡着不动、最后超时**，没有明确报错 | pitfalls 第 6 节 | 多半只配了 `http.proxy` 没配 `https.proxy`；用 `git config --show-origin --get-regexp proxy` 定位 |
+| `fatal: unable to access '...': Failed to connect to github.com:443 over proxy 127.0.0.1 after N ms` | credentials-and-network 第 4 节 | 代理地址不通（端口写错/软件没开）；`git -c http.proxy= -c https.proxy= <命令>` 可先试直连 |
+| `fatal: could not read Username for 'https://github.com': terminal prompts disabled` | credentials-and-network 第 1、3 节 | 凭据管理器被跳过（`-c credential.helper=`）且终端交互被关；正常情况检查 `cmdkey /list` 里有没有 `git:https://github.com` |
+| 开 `GIT_CURL_VERBOSE` 后日志里出现 `Authorization: Basic <base64>` | credentials-and-network 第 3 节 | 这串 base64 解出来就是 `用户名:token`；已贴出去就按第 7 节顺序先撤销 token |
+| `git@github.com: Permission denied (publickey).` | credentials-and-network 第 6 节 | 本机没有 SSH 私钥；要么生成密钥并登记公钥，要么继续用 HTTPS |
+| `已添加项。字典中的关键字:“NO_PROXY”所添加的关键字:“no_proxy”` | credentials-and-network 第 4 节 | PowerShell 5.1 的 `env:` 驱动撞上大小写重名环境变量；改用 `cmd /c "set \| findstr /i proxy"` 读取 |
 | `未能找到路径 ... 的一部分`（PowerShell 报的） | pitfalls 第 7 节 | 撞上 260 字符上限；先缩短目录层级，别指望 `core.longpaths` 单独救 |
 | 跑 `.ps1` 报 `Unexpected token`、`Missing closing '}'`，中文全成乱码 | pitfalls 第 8 节 | 脚本没存成 UTF-8 with BOM，PowerShell 5.1 按 936 解析了 |
 | `榛樿宸ヤ綔鍖` 这类「能猜出一半」的乱码 | 附录 | UTF-8 字节被当 GBK 读了；原意可从字形反推，但不要靠猜，按附录表格反解 |

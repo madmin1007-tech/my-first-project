@@ -30,6 +30,8 @@ cd my-first-project
 - [notes/eol-reference.md](notes/eol-reference.md)：行尾转换的官方原文、常见误传与本机事实
 - [notes/filename-encoding.md](notes/filename-encoding.md)：文件名与编码实测（quotepath、中文提交信息、大小写、长路径）
 - [notes/encoding-reference.md](notes/encoding-reference.md)：文件名与编码的官方原文对照
+- [notes/credentials-and-network.md](notes/credentials-and-network.md)：凭据存哪、trace 怎么抓、代理跟着谁走
+- [notes/network-reference.md](notes/network-reference.md)：凭据与网络的官方原文对照
 - [notes/sources.md](notes/sources.md)：外部来源台账，注明访问日期
 - [notes/error-index.md](notes/error-index.md)：报错原文 → 去哪一节
 - [notes/repro/check-env.ps1](notes/repro/check-env.ps1)：一条命令复现其中 6 条

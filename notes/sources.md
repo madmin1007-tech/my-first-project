@@ -8,7 +8,9 @@
 | 来源 | 链接 | 访问日期 | 用在哪 | 类型 |
 | --- | --- | --- | --- | --- |
 | gitattributes(5) | https://git-scm.com/docs/gitattributes | 2026-12-05 | `notes/eol-deep-dive.md` 1–3 节、`notes/eol-reference.md` 官方怎么说 1–3 条 | 官方手册 |
-| git-config(1) | https://git-scm.com/docs/git-config | 2026-12-05、2026-12-06 | `core.autocrlf` / `core.eol` / `core.safecrlf`；`core.quotePath` / `core.ignoreCase` / `core.longpaths` / `i18n.commitEncoding` 的原文与限定条件 | 官方手册 |
+| git-config(1) | https://git-scm.com/docs/git-config | 2026-12-05、2026-12-06、2026-12-08 | `core.autocrlf` / `core.eol` / `core.safecrlf`；`core.quotePath` / `core.ignoreCase` / `core.longpaths` / `i18n.commitEncoding`；`credential.helper` / `http.proxy` / `url.<base>.insteadOf` 的原文与限定条件 | 官方手册 |
+| gitcredentials(7) | https://git-scm.com/docs/gitcredentials | 2026-12-08 | helper 的 `get`/`store`/`erase` 协议、`GIT_ASKPASS`/`core.askPass` 兜底顺序 | 官方手册 |
+| git(1) 环境变量 | https://git-scm.com/docs/git | 2026-12-08 | `GIT_TRACE`、`GIT_TRACE_CURL`、`GIT_TERMINAL_PROMPT` 的原文 | 官方手册 |
 | git-add(1) | https://git-scm.com/docs/git-add | 2026-12-05 | `--renormalize` 的官方定义（"forcibly add them again to the index"） | 官方手册 |
 | GitHub Docs: Configuring Git to handle line endings | https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings | 2026-12-05 | 平台侧的通用做法参照；本文未直接引用其原句 | 官方文档 |
 
@@ -20,9 +22,11 @@ Git for Windows 安装时会带一份与版本对应的文档，断网也能查�
 C:\Program Files\Git\mingw64\share\doc\git-doc\gitattributes.adoc
 C:\Program Files\Git\mingw64\share\doc\git-doc\git-config.html
 C:\Program Files\Git\mingw64\share\doc\git-doc\git-add.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\git.html
+C:\Program Files\Git\mingw64\share\doc\git-doc\gitcredentials.adoc
 ```
 
-`notes/eol-reference.md` 里引的英文原句是从这份副本抄的，和上面 git-scm.com 的同版本在线文档一致。好处是引文可以离线复核。
+`notes/eol-reference.md`、`notes/encoding-reference.md`、`notes/network-reference.md` 里引的英文原句都是从这份副本抄的，和上面 git-scm.com 的同版本在线文档一致。好处是引文可以离线复核。
 
 ## 已失效或改版
 
