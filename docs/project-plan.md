@@ -1,7 +1,7 @@
 # 项目方案
 
 > 这个仓库打算长成什么样，以及每一篇笔记按什么标准写。
-> 最后更新：2026-12-09（v2 口径：实测 + 官方资料两条腿）
+> 最后更新：2026-12-10（v2 口径：实测 + 官方资料两条腿；五日路线已收官）
 
 ## 定位
 
@@ -24,6 +24,7 @@
 | 2026-12-06 | 第 2 天：`notes/filename-encoding.md`（文件名与编码实测）+ `notes/encoding-reference.md`（官方原文对照） |
 | 2026-12-08 | 第 3 天：`notes/credentials-and-network.md`（凭据与网络实测）+ `notes/network-reference.md`（官方原文对照） |
 | 2026-12-09 | 第 4 天：`notes/commit-history.md`（提交与历史实测）+ `notes/commit-reference.md`（官方原文对照） |
+| 2026-12-10 | 第 5 天收口：`notes/README.md`（笔记索引）+ `notes/repro/check-eol.ps1`（行尾矩阵复现）+ 各入口同步 |
 
 原有 `notes/git-cheatsheet.md` 保留不动——那是建库时的第一份材料，留着才真实。
 
@@ -36,7 +37,7 @@
 | ③ 凭据与网络 | 凭据管理器、token、代理、协议选择 | 有 2 条；2026-12-08 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ④ 提交与历史 | 中文 message、amend/rebase 边界、hook | 有 4 条；2026-12-09 已出实测篇 + 资料篇 | 实测篇 + 资料篇 |
 | ⑤ 工具链与脚本 | PowerShell 版本差异、BOM、测量工具 | 有 2 条 + 1 脚本 | 持续增量 |
-| ⑥ 索引与复现 | 目录索引、`repro/*.ps1` | 有索引表 | 收口时补齐 |
+| ⑥ 索引与复现 | 目录索引、`repro/*.ps1` | 2026-12-10 收口：`notes/README.md` 索引 + 2 个脚本 + 报错索引 19 条 | 已收口 |
 
 新踩一个坑，先判断属于哪一类，再决定「补进已有篇」还是「新开一篇」。
 
@@ -71,7 +72,7 @@
 | 2 | `notes/filename-encoding.md` | `notes/encoding-reference.md` | — |
 | 3 | `notes/credentials-and-network.md` | `notes/network-reference.md` | — |
 | 4 | `notes/commit-history.md` | `notes/commit-reference.md` | `commit-msg` hook 片段 |
-| 5 | — | — | `notes/README.md` 索引、台账收尾、`notes/repro/check-eol.ps1`、README 同步 |
+| 5 | — | — | `notes/README.md` 索引、台账收尾、`notes/repro/check-eol.ps1`、README 同步（2026-12-10 已完成） |
 
 第 1–4 天彼此独立、可换顺序；第 5 天必须收尾。
 

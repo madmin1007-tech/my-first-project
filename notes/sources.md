@@ -38,6 +38,7 @@ C:\Program Files\Git\mingw64\share\doc\git-doc\diff-options.adoc
 ```
 
 `notes/eol-reference.md`、`notes/encoding-reference.md`、`notes/network-reference.md`、`notes/commit-reference.md` 里引的英文原句都是从这份副本抄的，和上面 git-scm.com 的同版本在线文档一致。好处是引文可以离线复核。
+2026-12-10 收口时逐条复核过上面的引文出处：-G 的正确定义在 diff-options.adoc，git-log(1) 里只是包含这一章，出处已改；其余引文与 Git 2.55 自带副本逐字一致。
 
 ## 已失效或改版
 

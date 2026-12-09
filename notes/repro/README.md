@@ -58,6 +58,37 @@ powershell -ExecutionPolicy Bypass -File .\notes\repro\check-env.ps1 -WorkDir D:
 **能不能直接双击运行**
 不建议。双击走的是默认宿主，看不到输出，也不会保留窗口。
 
+## check-eol.ps1
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\notes\repro\check-eol.ps1
+
+# 指定临时目录（每个用例会在下面建一个 case-* 子目录）
+powershell -ExecutionPolicy Bypass -File .\notes\repro\check-eol.ps1 -WorkDir D:\tmp\eol-lab
+```
+
+### 它做什么
+
+把 `notes/eol-deep-dive.md` 里的行尾矩阵重跑一遍。每个用例一个独立仓库，统一把 `core.autocrlf` 设成 `false`，只让 `.gitattributes` 说话；工作区输入固定为 CRLF（`61 0D 0A 62 0D 0A`），然后打印 index 与 checkout 后的工作区字节。
+
+| 节 | 内容 | 对应笔记 |
+| --- | --- | --- |
+| 0 | `0. 环境`：git 版本、代码页、全局 `autocrlf`/`eol`/`safecrlf` | 全文前提 |
+| 1 | 六种组合：无属性、`* text=auto`、`* text`、`* text=auto eol=lf`、`* -text`、`* binary` | eol-deep-dive 第 1–3 节 |
+| 2 | 含 NUL 字节的文件不会被当文本改 | eol-deep-dive 第 3 节 |
+| 3 | `core.safecrlf=true` 时拒绝不可逆转换 | eol-deep-dive 第 5 节 |
+| 4 | `git add --renormalize .` 只改 index，不改工作区 | eol-deep-dive 第 4 节 |
+
+### 它不做什么
+
+同 `check-env.ps1`：不碰调用方仓库、不改全局配置、不要管理员、不联网、不删你的东西。
+
+### 读输出
+
+- 每个用例一行 `[属性写法]` 开头，下面四行是 add 警告、`ls-files --eol`、index 字节、checkout 后工作区字节
+- `->` 开头的行是结论，绿色＝符合预期，黄色＝和本机不一致（多半是 Git 版本或配置不同）
+- 想对照：把 index 字节和工作区字节与 `notes/eol-deep-dive.md` 的矩阵表并排看
+
 ## 新增脚本的约定
 
 - 文件名 `check-*.ps1`，只读环境、只写临时目录
